@@ -539,10 +539,10 @@
                             class="w-full px-4 py-3 rounded-xl bg-morandi-cream/60 border border-morandi-sand focus:border-morandi-sun focus:bg-white focus:ring-2 focus:ring-morandi-sun/20 outline-none transition-all text-morandi-charcoal appearance-none"
                         >
                             <option value="" disabled selected>請選擇出席人數（包含您自己）</option>
+                            <option value="0 位 / 0 Guest">0 位（無法出席）</option>
                             <option value="1 位 / 1 Guest">1 位</option>
                             <option value="2 位 / 2 Guests">2 位</option>
-                            <option value="3 位 / 3 Guests">3 位</option>
-                            <option value="4 位以上 / 4 or More">4 位以上</option>
+                            <option value="__other_option__">3 位以上（請填寫人數）</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-morandi-muted">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -550,7 +550,15 @@
                             </svg>
                         </div>
                     </div>
-                    <p class="text-xs text-morandi-muted mt-1.5">※ 選擇參加人數後將自動展開兒童椅與飲食需求選項</p>
+                    <input 
+                        type="text" 
+                        id="guest-count-other-input" 
+                        name="entry.1231949332.other_option_response" 
+                        placeholder="請填寫總出席人數（例如：3 位、4 位）"
+                        value=""
+                        class="hidden mt-2.5 w-full px-4 py-2.5 rounded-xl bg-morandi-cream/60 border border-morandi-sand focus:border-morandi-sun focus:bg-white outline-none transition-all text-sm text-morandi-charcoal"
+                    >
+                    <p class="text-xs text-morandi-muted mt-1.5">※ 參加人數大於 0 時將自動展開兒童椅與飲食需求選項</p>
                 </div>
 
                 <!-- 8. 智能表單邏輯：參加午宴人數 > 0 時自動顯示 -->
@@ -760,6 +768,7 @@
             // 3. 智能表單邏輯：人數 > 0 時才顯示飲食與兒童椅，並確保所有 Google 表單必填欄位皆有合法值
             // ==========================================
             const guestCountSelect = document.getElementById('guest-count');
+            const guestCountOtherInput = document.getElementById('guest-count-other-input');
             const guestAttendanceSelect = document.getElementById('guest-attendance');
             const conditionalFields = document.getElementById('conditional-fields');
             
@@ -771,6 +780,19 @@
 
             function toggleConditionalFields() {
                 const countVal = guestCountSelect.value;
+                
+                // 若選擇「3 位以上（其他）」，顯示人數輸入框並視為人數 > 0
+                if (countVal === '__other_option__') {
+                    guestCountOtherInput.classList.remove('hidden');
+                    guestCountOtherInput.setAttribute('required', 'required');
+                    conditionalFields.classList.add('visible');
+                    return;
+                } else {
+                    guestCountOtherInput.classList.add('hidden');
+                    guestCountOtherInput.removeAttribute('required');
+                    guestCountOtherInput.value = '';
+                }
+
                 const count = parseInt(countVal, 10);
                 if (!isNaN(count) && count > 0) {
                     conditionalFields.classList.add('visible');
@@ -793,14 +815,11 @@
 
             guestCountSelect.addEventListener('change', toggleConditionalFields);
 
-            // 若選擇「很遺憾無法出席」，預設將人數選為 1 位（符合表單必填選項）並收合飲食與兒童椅區塊
+            // 若選擇「很遺憾無法出席」，自動將人數設為 0 位並收合飲食與兒童椅區塊
             guestAttendanceSelect.addEventListener('change', () => {
                 if (guestAttendanceSelect.value.includes('無法出席')) {
-                    guestCountSelect.value = '1 位 / 1 Guest';
-                    conditionalFields.classList.remove('visible');
-                    childNeedsSelect.value = '不會 No';
-                    mealPreferenceSelect.value = '葷食 Non-Vegetarian';
-                    dietaryAllergySelect.value = '沒有特殊需求 — No dietary restrictions';
+                    guestCountSelect.value = '0 位 / 0 Guest';
+                    toggleConditionalFields();
                 } else if (guestCountSelect.value) {
                     toggleConditionalFields();
                 }
