@@ -104,6 +104,12 @@
             display: inline-block;
         }
 
+        /* 手機版長句自適應單行字級 (確保手機螢幕下也不會自動折行或超出邊界) */
+        .mobile-fit-single-line {
+            white-space: nowrap;
+            font-size: clamp(10.5px, 2.85vw, 16px);
+        }
+
         /* 漸層遮罩：上下柔和漸層，保護頂部文字清晰且不遮擋照片人物 */
         .hero-overlay {
             background: linear-gradient(
@@ -134,22 +140,22 @@
 
     <!-- 1. 頂端固定毛玻璃導航列 -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1">
             <!-- 品牌縮寫 Y & C (韓系柔霧香檳金色 #C5A082) -->
-            <a href="#top" class="font-en-title text-xl sm:text-2xl font-semibold tracking-wider text-morandi-sun hover:opacity-80 transition-opacity no-wrap-text">
+            <a href="#top" class="font-en-title text-lg sm:text-2xl font-semibold tracking-wider text-morandi-sun hover:opacity-80 transition-opacity no-wrap-text">
                 Y <span class="italic font-normal">&</span> C
             </a>
             
-            <!-- 導航連結 (關於我們、婚禮詳情改為柔和暖灰色，並加上英文；出席回函加上英文且絕不使用 RSVP) -->
-            <nav class="flex items-center space-x-3 sm:space-x-6 text-xs sm:text-sm font-medium">
+            <!-- 導航連結 (手機版精簡字距避免擠壓折行) -->
+            <nav class="flex items-center space-x-2 sm:space-x-6 text-[11px] sm:text-sm font-medium">
                 <a href="#about" class="text-morandi-muted hover:text-morandi-charcoal transition-colors py-2 no-wrap-text">
-                    關於我們 <span class="font-en-title text-[11px] sm:text-xs tracking-wider opacity-85">OUR STORY</span>
+                    關於我們 <span class="hidden xs:inline sm:inline font-en-title text-[10px] sm:text-xs tracking-wider opacity-85">OUR STORY</span>
                 </a>
                 <a href="#details" class="text-morandi-muted hover:text-morandi-charcoal transition-colors py-2 no-wrap-text">
-                    婚禮詳情 <span class="font-en-title text-[11px] sm:text-xs tracking-wider opacity-85">DETAILS</span>
+                    婚禮詳情 <span class="hidden xs:inline sm:inline font-en-title text-[10px] sm:text-xs tracking-wider opacity-85">DETAILS</span>
                 </a>
-                <a href="#reply-form" class="px-3.5 sm:px-4 py-1.5 rounded-full bg-morandi-sun text-white hover:bg-morandi-sage shadow-sm transition-all no-wrap-text">
-                    出席回函 <span class="font-en-title text-[11px] sm:text-xs tracking-wider">REPLY</span>
+                <a href="#reply-form" class="px-2.5 sm:px-4 py-1.5 rounded-full bg-morandi-sun text-white hover:bg-morandi-sage shadow-sm transition-all no-wrap-text">
+                    出席回函 <span class="font-en-title text-[10px] sm:text-xs tracking-wider">REPLY</span>
                 </a>
             </nav>
         </div>
@@ -169,17 +175,17 @@
 
         <!-- 封面文字內容：配置於畫面上方，不擋住人物 -->
         <div class="relative z-10 max-w-4xl mx-auto text-white space-y-2.5 sm:space-y-4 mt-2 sm:mt-4">
-            <p class="font-en-title italic text-base sm:text-2xl text-white/95 tracking-wide drop-shadow-md">
+            <p class="font-en-title italic text-[15px] sm:text-2xl text-white/95 tracking-wide drop-shadow-md no-wrap-text">
                 “We Love Because God First Loved Us”
             </p>
             
             <div class="w-10 h-[1px] bg-morandi-sun mx-auto opacity-90"></div>
 
-            <h1 class="font-en-title text-3xl sm:text-5xl md:text-6xl font-semibold tracking-wider drop-shadow-md">
+            <h1 class="font-en-title text-[26px] sm:text-5xl md:text-6xl font-semibold tracking-wider drop-shadow-md no-wrap-text">
                 Ko YoungHo <span class="text-[#f3d5b5] font-normal italic">&</span> Lin ChiaHui
             </h1>
 
-            <p class="text-sm sm:text-base tracking-[0.22em] font-light text-white/95 pt-1 drop-shadow">
+            <p class="text-xs sm:text-base tracking-[0.2em] font-light text-white/95 pt-1 drop-shadow no-wrap-text">
                 2027 . 05 . 22 誠摯邀請您共襄盛舉
             </p>
         </div>
@@ -197,19 +203,19 @@
 
     <!-- 關於我們 & 2. 藝術感倒數計時器 -->
     <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto text-center">
-        <!-- 靈魂標語區塊 (可愛蜜桃柔粉 + 單行邀請語) -->
+        <!-- 靈魂標語區塊 (可愛蜜桃柔粉 + 手機版自適應單行邀請語) -->
         <div class="space-y-4 mb-14 sm:mb-20">
             <span class="inline-flex items-center space-x-1.5 px-4 py-1 rounded-full bg-morandi-pink/15 text-morandi-pink text-xs tracking-widest font-medium">
                 <span>♥</span>
                 <span>OUR PROMISE</span>
                 <span>♥</span>
             </span>
-            <h2 class="font-en-title text-3xl sm:text-4xl text-morandi-pink font-semibold italic">
+            <h2 class="font-en-title text-[22px] sm:text-4xl text-morandi-pink font-semibold italic no-wrap-text">
                 We Love Because God First Loved Us
             </h2>
             <div class="text-morandi-muted text-sm sm:text-base mx-auto leading-relaxed space-y-1.5">
                 <p class="text-morandi-muted font-medium">我們愛，因為神先愛我們。</p>
-                <p class="text-xs sm:text-base text-morandi-muted whitespace-nowrap overflow-x-auto">
+                <p class="text-morandi-muted mobile-fit-single-line">
                     在人生最美好的時刻，誠摯邀請一路陪伴我們的摯愛親友，一同見證這份恩典與喜悅。
                 </p>
             </div>
