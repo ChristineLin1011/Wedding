@@ -104,12 +104,6 @@
             display: inline-block;
         }
 
-        /* 手機版長句自適應單行字級 (確保手機螢幕下也不會自動折行或超出邊界) */
-        .mobile-fit-single-line {
-            white-space: nowrap;
-            font-size: clamp(10.5px, 2.85vw, 16px);
-        }
-
         /* 漸層遮罩：上下柔和漸層，保護頂部文字清晰且不遮擋照片人物 */
         .hero-overlay {
             background: linear-gradient(
@@ -214,10 +208,12 @@
                 We Love Because God First Loved Us
             </h2>
             <div class="text-morandi-muted text-sm sm:text-base mx-auto leading-relaxed space-y-1.5">
-                <p class="text-morandi-muted font-medium">我們愛，因為神先愛我們。</p>
-                <p class="text-morandi-muted mobile-fit-single-line">
-                    在人生最美好的時刻，誠摯邀請一路陪伴我們的摯愛親友，一同見證這份恩典與喜悅。
-                </p>
+                <p class="text-morandi-muted font-medium">我們愛 因為神先愛我們</p>
+                <div class="text-morandi-muted space-y-1 pt-1">
+                    <p>在人生最美好的時刻</p>
+                    <p>誠摯邀請一路陪伴我們的摯愛親友</p>
+                    <p>一同見證這份恩典與喜悅</p>
+                </div>
             </div>
         </div>
 
